@@ -5,5 +5,6 @@ import { getContainer } from '@/application/container';
 export function useTasks() {
   const { service } = getContainer();
   const tasks = useSyncExternalStore(service.subscribe, service.getSnapshot, service.getServerSnapshot);
-  return { tasks, service };
+  const ready = useSyncExternalStore(service.subscribe, service.getReady, service.getServerReady);
+  return { tasks, service, ready };
 }

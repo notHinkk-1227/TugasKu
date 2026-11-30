@@ -1,8 +1,9 @@
 # TugasKu — Proyek IMK (UI Design Process Step 1–12)
 
-Next.js 14 (App Router) + TypeScript. Tanpa library UI/state tambahan.
+Next.js 16 (App Router), React 19 + TypeScript. Tanpa library UI/state tambahan.
 
 ## Menjalankan
+Butuh Node.js ≥ 20.9.
 ```bash
 npm install
 npm run dev      # http://localhost:3000

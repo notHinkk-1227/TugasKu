@@ -1,10 +1,10 @@
 import { TaskRepository } from '@/domain/ports';
+import { addDays as day } from '@/domain/date';
 import { Task, TaskFactory } from '@/domain/task';
 import { LocalStorageTaskRepository } from '@/infra/repositories';
 import { EventBus } from './eventBus';
 import { Feedback, TaskService } from './taskService';
 
-const day = (n: number) => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 export const seedTasks = (): Task[] => [
   TaskFactory.create({ title: 'Laporan IMK Modul 10', due: day(3), priority: 3 }, 2),
   TaskFactory.create({ title: 'Latihan soal Basis Data', due: day(6), priority: 2 }),

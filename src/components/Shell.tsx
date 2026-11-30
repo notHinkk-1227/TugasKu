@@ -19,6 +19,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const [help, setHelp] = useState(false);
   const cur = NAV.find((n) => n.href === path) ?? NAV[0];
 
+  useEffect(() => { // tinggi tab bar (mobile) berubah menurut ukuran teks/label; status bar & toast mengikutinya
+    const el = document.querySelector('.side'); if (!el) return;
+    const set = () => document.documentElement.style.setProperty('--tabh', `${el.getBoundingClientRect().height}px`);
+    set(); const ro = new ResizeObserver(set); ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   useEffect(() => { // Step 4 & 10: pintasan keyboard
     const onKey = (e: KeyboardEvent) => {
       const typing = TYPING.test((document.activeElement as HTMLElement | null)?.tagName ?? '');
@@ -27,10 +34,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
         return;
       }
       if (e.altKey || typing || document.querySelector('dialog[open]')) return;
-      if (e.key === 'n') { router.push('/'); setTimeout(() => window.dispatchEvent(new Event('tugasku:new')), 80); }
+      if (e.key.toLowerCase() === 'n') { router.push('/'); setTimeout(() => window.dispatchEvent(new Event('tugasku:new')), 80); }
       else if (e.key === '/') { e.preventDefault(); router.push('/'); setTimeout(() => document.getElementById('q')?.focus(), 80); }
       else if (e.key === '?') setHelp(true);
-      else if (e.key >= '1' && e.key <= '4') router.push(NAV[Number(e.key) - 1].href);
+      else if (/^[1-4]$/.test(e.key)) router.push(NAV[Number(e.key) - 1].href);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -55,7 +62,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
           </nav>
-          <button className="helpbtn" onClick={() => setHelp(true)} aria-label={t('help')}><Icon n="help" /><span>{t('help')}</span></button>
+          <button className="helpbtn" onClick={() => setHelp(true)} aria-label={t('help')}><span className="ni"><Icon n="help" size={18} /></span><span>{t('help')}</span></button>
         </aside>
         <div className="content">
           <div className="crumb" aria-label={t('here')}>{t('home')} › <b>{t(cur.k)}</b></div>

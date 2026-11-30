@@ -15,5 +15,6 @@ const P: Record<string, string> = {
 /** Minimal 16px (Step 11: ikon harus tetap dikenali pada ukuran kecil). */
 export function Icon({ n, size = 20 }: { n: string; size?: number }) {
   const px = Math.max(size, 16);
-  return <svg className="ic" width={px} height={px} viewBox="0 0 24 24" aria-hidden="true"><path d={P[n]} /></svg>;
+  const rem = `${px / 16}rem`; // rem: ikon ikut membesar saat "Ukuran teks" dinaikkan
+  return <svg className="ic" width={px} height={px} style={{ width: rem, height: rem }} viewBox="0 0 24 24" aria-hidden="true"><path d={P[n]} /></svg>;
 }

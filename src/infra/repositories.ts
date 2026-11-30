@@ -1,5 +1,5 @@
 import { TaskRepository } from '@/domain/ports';
-import { Task } from '@/domain/task';
+import { Task, isTask } from '@/domain/task';
 
 /** Repository Pattern. LSP: kedua repository dapat saling menggantikan. */
 export class LocalStorageTaskRepository implements TaskRepository {
@@ -8,8 +8,11 @@ export class LocalStorageTaskRepository implements TaskRepository {
     private storage: Storage | undefined = typeof window !== 'undefined' ? window.localStorage : undefined,
   ) {}
   all(): Task[] | null {
-    try { const raw = this.storage?.getItem(this.key); return raw ? (JSON.parse(raw) as Task[]) : null; }
-    catch { return null; }
+    try {
+      const raw = this.storage?.getItem(this.key);
+      const data: unknown = raw ? JSON.parse(raw) : null;
+      return Array.isArray(data) ? data.filter(isTask) : null; // data rusak → pakai data awal, bukan crash
+    } catch { return null; }
   }
   replace(tasks: Task[]): void {
     try { this.storage?.setItem(this.key, JSON.stringify(tasks)); } catch { /* penyimpanan penuh/diblokir */ }

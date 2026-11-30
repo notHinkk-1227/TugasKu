@@ -16,6 +16,7 @@ export const PAIRS: Pair[] = [
   { theme: 'Terang', name: 'Label terlambat / prioritas tinggi', fg: '#B42334', bg: '#FDE7EA', min: 4.5 },
   { theme: 'Terang', name: 'Teks banner / biru tua', fg: '#FFFFFF', bg: '#2447A0', min: 4.5 },
   { theme: 'Terang', name: 'Teks banner / biru terang', fg: '#FFFFFF', bg: '#3560C9', min: 4.5 },
+  { theme: 'Terang', name: 'Chip ringkasan banner (putih / biru tergelapkan)', fg: '#FFFFFF', bg: '#294B9D', min: 4.5 },
   { theme: 'Terang', name: 'Garis kolom isian / kartu', fg: '#8790A6', bg: '#FFFFFF', min: 3 },
   { theme: 'Gelap', name: 'Teks utama / kartu', fg: '#EEF1F8', bg: '#161B2C', min: 4.5 },
   { theme: 'Gelap', name: 'Teks sekunder / kartu', fg: '#AEB7CC', bg: '#161B2C', min: 4.5 },

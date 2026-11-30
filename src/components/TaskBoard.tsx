@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AddTask, AdvanceStatus, RemoveTask, UpdateTask } from '@/application/commands';
 import { SortKey, select } from '@/application/strategies';
 import { useTasks } from '@/hooks/useTasks';
+import { todayISO } from '@/domain/date';
 import { Status, Task, TaskFactory, TaskInput, isLate } from '@/domain/task';
 import { Icon } from './Icon';
 import { Modal } from './Modal';
@@ -18,13 +19,13 @@ export const Badge = ({ s }: { s: Status }) => {
 
 export function TaskBoard() {
   const { t, s } = useApp();
-  const { tasks, service } = useTasks();
+  const { tasks, service, ready } = useTasks();
   const [filter, setFilter] = useState<'all' | Status>('all');
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<SortKey>('due');
   const [form, setForm] = useState<Task | 'new' | null>(null);
   const [del, setDel] = useState<Task | null>(null);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayISO();
   const fmt = useMemo(() => new Intl.DateTimeFormat(s.lang === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'short', year: 'numeric' }), [s.lang]);
   const list = useMemo(() => select(tasks, filter, q, sort), [tasks, filter, q, sort]);
   const count = (st: Status) => tasks.filter((x) => x.status === st).length;
@@ -73,7 +74,7 @@ export function TaskBoard() {
       </div>
       <p className="hint" aria-live="polite">{list.length} {t('count')}</p>
 
-      {list.length === 0 ? (
+      {!ready ? null : list.length === 0 ? (
         <div className="empty"><span className="logo"><Icon n="book" size={26} /></span><p>{t('empty')}</p></div>
       ) : (
         <ul className="l">
