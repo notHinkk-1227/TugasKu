@@ -3,9 +3,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { getContainer } from '@/application/container';
 import { Key, Lang, dict } from '@/i18n/dictionary';
 import { beep } from '@/lib/sound';
+import { ThemeId } from '@/lib/themes';
 
 export interface Settings {
-  lang: Lang; theme: 'auto' | 'light' | 'dark' | 'contrast'; fs: number; mode: 'novice' | 'expert';
+  lang: Lang; theme: ThemeId; fs: number; mode: 'novice' | 'expert';
   sound: boolean; volume: number; toastSec: number; bw: boolean; cb: 'none' | 'protanopia' | 'deuteranopia' | 'tritanopia';
 }
 export const DEFAULTS: Settings = { lang: 'id', theme: 'auto', fs: 100, mode: 'novice', sound: false, volume: 30, toastSec: 6, bw: false, cb: 'none' };

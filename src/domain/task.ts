@@ -7,7 +7,7 @@ export const nextStatus = (s: Status): Status => ((s % 3) + 1) as Status;
 export const isLate = (t: Task, today: string) => t.due < today && t.status !== 3;
 
 /** crypto.randomUUID hanya ada di konteks aman (HTTPS/localhost); akses lewat http://IP-LAN akan melempar galat. */
-const newId = () =>
+export const newId = () =>
   typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
     ? crypto.randomUUID()
     : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;

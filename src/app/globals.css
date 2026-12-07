@@ -1,13 +1,13 @@
 :root{--bg:#F2F4FA;--sf:#FFFFFF;--tx:#16192B;--mu:#566074;--ln:#E3E7F0;--in:#8790A6;--pr:#2F5FD0;--pr2:#3D4FC7;--on:#FFFFFF;
 --c1:#ECEFF5;--t1:#3A4254;--c2:#FFF1CF;--t2:#7A4E00;--c3:#DEF4E6;--t3:#14612F;--hi:#B42334;--hib:#FDE7EA;
---st1:#8A94AB;--st2:#E3A008;--st3:#2E9E5B;
+--st1:#8A94AB;--st2:#E3A008;--st3:#2E9E5B;--h1:#2447A0;--h2:#3560C9;--hb:#2441A8;
 --sh:0 1px 2px rgba(22,30,70,.06),0 10px 28px -14px rgba(22,30,70,.22);--r:16px;
 padding-top:env(safe-area-inset-top,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="contrast"]){--bg:#0E1220;--sf:#161B2C;--tx:#EEF1F8;--mu:#AEB7CC;--ln:#252C44;--in:#6E7899;--pr:#8DB4FF;--pr2:#9FB0FF;--on:#0E1624;--c1:#232A40;--t1:#D5DAE5;--c2:#43350F;--t2:#FFD98A;--c3:#16372A;--t3:#8FE0AC;--hi:#FF9AA5;--hib:#3F1B22;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0E1220;--sf:#161B2C;--tx:#EEF1F8;--mu:#AEB7CC;--ln:#252C44;--in:#6E7899;--pr:#8DB4FF;--pr2:#9FB0FF;--on:#0E1624;--c1:#232A40;--t1:#D5DAE5;--c2:#43350F;--t2:#FFD98A;--c3:#16372A;--t3:#8FE0AC;--hi:#FF9AA5;--hib:#3F1B22;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6)}}
 :root[data-theme="dark"]{--bg:#0E1220;--sf:#161B2C;--tx:#EEF1F8;--mu:#AEB7CC;--ln:#252C44;--in:#6E7899;--pr:#8DB4FF;--pr2:#9FB0FF;--on:#0E1624;--c1:#232A40;--t1:#D5DAE5;--c2:#43350F;--t2:#FFD98A;--c3:#16372A;--t3:#8FE0AC;--hi:#FF9AA5;--hib:#3F1B22;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6)}
 :root[data-theme="contrast"]{--bg:#000;--sf:#000;--tx:#FFF;--mu:#FFF;--ln:#FFF;--in:#FFF;--pr:#FFEB3B;--pr2:#FFEB3B;--on:#000;--c1:#000;--t1:#FFF;--c2:#000;--t2:#FFEB3B;--c3:#000;--t3:#7CFC9A;--hi:#FF8A80;--hib:#000;--sh:none}
 :root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316192B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="contrast"]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EEF1F8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EEF1F8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}}
 :root[data-theme="dark"]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EEF1F8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 :root[data-theme="contrast"]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
 *{box-sizing:border-box}
@@ -60,7 +60,7 @@ kbd{border:1px solid var(--ln);border-bottom-width:2px;border-radius:6px;padding
 
 /* ===== Hero ===== */
 .hero{display:grid;grid-template-columns:1fr auto;gap:18px 28px;align-items:center;color:#fff;border-radius:22px;padding:24px 28px;margin-bottom:18px;
-background:radial-gradient(500px 200px at 100% 0,rgba(255,255,255,.22),transparent),linear-gradient(135deg,#2447A0,#3560C9);box-shadow:var(--sh)}
+background:radial-gradient(500px 200px at 100% 0,rgba(255,255,255,.22),transparent),linear-gradient(135deg,var(--h1),var(--h2));box-shadow:var(--sh)}
 :root[data-theme="contrast"] .hero{background:#000;border:2px solid #fff}
 :root[data-theme="contrast"] body{background:#000}
 :root[data-theme="contrast"] .hero .add{background:var(--pr);color:#000}
@@ -68,7 +68,7 @@ background:radial-gradient(500px 200px at 100% 0,rgba(255,255,255,.22),transpare
 .hero h1{color:#fff;margin:0 0 2px}.hero p{margin:0;opacity:.92}
 .hchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .hchip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.22);font-size:.88rem;font-weight:600}
-.hero .add{background:#fff;color:#2441A8;border-color:transparent;box-shadow:0 10px 22px -12px rgba(0,0,0,.5)}
+.hero .add{background:#fff;color:var(--hb);border-color:transparent;box-shadow:0 10px 22px -12px rgba(0,0,0,.5)}
 .hero .add:hover:not(:disabled){background:#fff;filter:brightness(.96)}
 .ring-bg{fill:none;stroke:rgba(255,255,255,.25);stroke-width:8}.ring{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;transition:stroke-dasharray .4s}.ring-t{fill:#fff;font-weight:800;font-size:16px}
 
@@ -160,3 +160,51 @@ dialog h2{display:flex;align-items:center;gap:10px;font-size:1.25rem}
 }
 @media(max-width:380px){.toolbar{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== Step 13: pengelompokan (fieldset + legend), jarak antar kelompok > jarak antar kolom ===== */
+fieldset.grp{min-width:0;margin:0 0 1.5rem;padding:.25rem 1.1rem 1rem;border:2px solid var(--ln);border-radius:var(--r);background:var(--sf)}
+fieldset.grp>legend{padding:0 .5rem;font-weight:700;font-size:.95rem}
+dialog fieldset.grp{background:transparent}
+.gi{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:0 1.25rem}
+main>h2{margin:1.5rem 0 .6rem}
+
+/* ===== Merek + tagline (elemen beranda) ===== */
+.tag{display:block;font-size:.72rem;font-weight:500;color:var(--mu);line-height:1.25}
+
+/* ===== Daftar isi untuk halaman panjang ===== */
+.toc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:0 1rem}
+.toc a{display:flex;align-items:center;min-height:44px;color:var(--pr);font-weight:600;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+/* ===== Step 14: uji kegunaan ===== */
+textarea{font:inherit;color:inherit;width:100%;min-height:5.5rem;padding:10px 12px;border:1.5px solid var(--in);border-radius:12px;background:var(--sf);resize:vertical}
+.tgrid{display:grid;grid-template-columns:1fr;gap:.25rem 1.5rem}
+@media(min-width:700px){.tgrid{grid-template-columns:1.1fr 1fr}}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.5rem;margin:.25rem 0 .6rem}
+details.card>summary{cursor:pointer;font-weight:700;font-size:1.05rem;min-height:44px;display:flex;align-items:center}
+details.card[open]>summary{margin-bottom:.5rem}
+.rep h3{font-size:1rem;margin:1rem 0 .2rem}.rep ul{margin:0 0 .4rem;padding-left:1.2rem}.rep li+li{margin-top:.25rem}
+
+/* ===== Step 12: tema warna tambahan. Nilai disalin ke lib/contrast.ts (PAIRS) dan lib/themes.ts; perbarui bersamaan. ===== */
+/* Laut (terang, teal) */
+:root[data-theme="ocean"]{--bg:#EEF7F7;--sf:#FFFFFF;--tx:#10262B;--mu:#4A6168;--ln:#D5E6E8;--in:#5E7C84;--pr:#0F766E;--pr2:#0E7490;--on:#FFFFFF;--c1:#E6F0F1;--t1:#2F4349;--st1:#6E8A91;--st2:#A66F00;--st3:#2E9E5B;--h1:#0B5F59;--h2:#0E7490;--hb:#0B5F59;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310262B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+/* Lavender (terang, ungu) */
+:root[data-theme="lavender"]{--bg:#F5F2FC;--sf:#FFFFFF;--tx:#1E1633;--mu:#5B5275;--ln:#E4DDF3;--in:#7A6F99;--pr:#6D28D9;--pr2:#5B21B6;--on:#FFFFFF;--c1:#EEE9F8;--t1:#3B3350;--st1:#7F7699;--st2:#A66F00;--st3:#2E9E5B;--h1:#4C1D95;--h2:#6D28D9;--hb:#4C1D95;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231E1633' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+/* Laut dalam (gelap, teal) */
+:root[data-theme="deepsea"]{--bg:#08171B;--sf:#0F2A30;--tx:#E6F5F4;--mu:#A3C4C6;--ln:#1D4048;--in:#5F8A90;--pr:#5EEAD4;--pr2:#67E8F9;--on:#062A2A;--c1:#17383F;--t1:#CFE6E7;--st1:#8AA9AE;--st2:#E3A008;--st3:#2E9E5B;--h1:#0B4A4F;--h2:#0E6B73;--hb:#0B4A4F;--c2:#43350F;--t2:#FFD98A;--c3:#16372A;--t3:#8FE0AC;--hi:#FF9AA5;--hib:#3F1B22;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E6F5F4' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+/* Malam ungu (gelap, ungu) */
+:root[data-theme="violetnight"]{--bg:#140E24;--sf:#1E1635;--tx:#F0EBFF;--mu:#BDB2DB;--ln:#33264F;--in:#7C6CA8;--pr:#C4B5FD;--pr2:#F0ABFC;--on:#1A0F33;--c1:#2A1F45;--t1:#DDD5F3;--st1:#9A8FC0;--st2:#E3A008;--st3:#2E9E5B;--h1:#4C1D95;--h2:#7C3AED;--hb:#4C1D95;--c2:#43350F;--t2:#FFD98A;--c3:#16372A;--t3:#8FE0AC;--hi:#FF9AA5;--hib:#3F1B22;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6);--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F0EBFF' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+
+/* ===== Pemilih tema (Pengaturan) ===== */
+.full{grid-column:1/-1}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:10px;margin:2px 0 6px}
+.tcard{display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;min-height:48px;border:2px solid var(--ln);border-radius:12px;background:var(--sf);font-weight:500;cursor:pointer}
+.tcard:hover{border-color:var(--in)}
+.tcard:has(input:checked){border-color:var(--pr);background:color-mix(in srgb,var(--pr) 9%,var(--sf));font-weight:700}
+.tcard:has(input:focus-visible){outline:3px solid var(--pr);outline-offset:2px}
+.tcard input{width:20px;height:20px;flex:none;accent-color:var(--pr);margin:0}
+.sw{display:flex;width:46px;height:28px;flex:none;border-radius:8px;overflow:hidden;border:1px solid var(--in)}
+.sw i{display:block}.sw i:nth-child(1){flex:5}.sw i:nth-child(2){flex:3}.sw i:nth-child(3){flex:2}
+
+details.sub{border-top:1px solid var(--ln);padding:0 0 .4rem}
+details.sub>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}

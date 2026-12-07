@@ -10,6 +10,9 @@ const id = {
   reset: 'Setel ulang data', cb: 'Simulasi buta warna (hanya untuk menguji)', cbnone: 'Tidak ada', cbpro: 'Protanopia (merah lemah)', cbdeu: 'Deuteranopia (hijau lemah)', cbtri: 'Tritanopia (biru lemah)', cbnote: 'Simulasi bersifat perkiraan dan tidak menggantikan uji dengan pengguna nyata.', resetq: 'Setel ulang semua data?', resetb: 'Setel ulang', sort: 'Urutkan', sdue: 'Tenggat terdekat', sprio: 'Prioritas tertinggi',
   total: 'Total tugas', done: 'selesai', helpb: 'Daftar tugas diurutkan sesuai pilihan Anda. Tombol panah mengubah status (Belum → Dikerjakan → Selesai). Setiap aksi dapat diurungkan dengan Urungkan atau Ctrl+Z.',
   shorts: 'Pintasan', sum: 'Ringkasan teks',
+  navU: 'Uji Kegunaan', tagline: 'Pengelola tugas kuliah', gTask: 'Rincian tugas', gGen: 'Umum', gLook: 'Tampilan', gNotif: 'Notifikasi', gTest: 'Uji aksesibilitas', gData: 'Data',
+  tOcean: 'Laut', tLav: 'Lavender', tDeep: 'Laut dalam', tNight: 'Malam ungu',
+  sessSaved: 'Sesi uji disimpan.', copied: 'Laporan disalin.', copyFail: 'Gagal menyalin. Salin laporan secara manual.',
 };
 export type Key = keyof typeof id;
 const en: Record<Key, string> = {
@@ -24,6 +27,9 @@ const en: Record<Key, string> = {
   reset: 'Reset data', cb: 'Color-blindness simulation (for testing only)', cbnone: 'None', cbpro: 'Protanopia (weak red)', cbdeu: 'Deuteranopia (weak green)', cbtri: 'Tritanopia (weak blue)', cbnote: 'The simulation is approximate and does not replace testing with real users.', resetq: 'Reset all data?', resetb: 'Reset', sort: 'Sort', sdue: 'Nearest due date', sprio: 'Highest priority',
   total: 'Total tasks', done: 'done', helpb: 'The list is sorted by your choice. The arrow button changes status (To do → In progress → Done). Every action can be undone with Undo or Ctrl+Z.',
   shorts: 'Shortcuts', sum: 'Text summary',
+  navU: 'Usability Test', tagline: 'Course task manager', gTask: 'Task details', gGen: 'General', gLook: 'Appearance', gNotif: 'Notifications', gTest: 'Accessibility testing', gData: 'Data',
+  tOcean: 'Ocean', tLav: 'Lavender', tDeep: 'Deep sea', tNight: 'Violet night',
+  sessSaved: 'Test session saved.', copied: 'Report copied.', copyFail: 'Copy failed. Copy the report manually.',
 };
 export const dict = { id, en };
 export type Lang = keyof typeof dict;

@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Priority, Task, TaskInput, validate } from '@/domain/task';
 import { useApp } from './Providers';
 
-/** Step 7: caption jelas, radio untuk pilihan terbatas, tombol Simpan nonaktif sampai valid, galat spesifik. */
+/** Step 7: caption jelas, radio untuk pilihan terbatas, tombol Simpan nonaktif sampai valid, galat spesifik.
+ *  Step 13: kontrol terkait dikelompokkan (fieldset + legend); tombol tidak dibungkus kotak. */
 export function TaskForm({ initial, onSubmit, onCancel }: {
   initial?: Task; onSubmit: (i: TaskInput) => void; onCancel: () => void;
 }) {
@@ -18,6 +19,7 @@ export function TaskForm({ initial, onSubmit, onCancel }: {
 
   return (
     <form noValidate onSubmit={(e) => { e.preventDefault(); if (!invalid) onSubmit({ title: title.trim(), due, priority }); }}>
+      <fieldset className="grp"><legend>{t('gTask')}</legend>
       <label htmlFor="fn">{t('name')}</label>
       <input id="fn" autoFocus autoComplete="off" value={title} onChange={(e) => setTitle(e.target.value)} onBlur={() => touch('title')}
         aria-invalid={touched.title && !!errs.title} aria-describedby="en" />
@@ -27,13 +29,15 @@ export function TaskForm({ initial, onSubmit, onCancel }: {
       <input id="fd" type="date" value={due} onChange={(e) => setDue(e.target.value)} onBlur={() => touch('due')}
         aria-invalid={touched.due && !!errs.due} aria-describedby="ed" />
       <div className="err" id="ed">{touched.due && errs.due ? t(errs.due) : ''}</div>
+      </fieldset>
 
-      <div className="cap" id="pl">{t('prio')}</div>
-      <div className="rg" role="radiogroup" aria-labelledby="pl">
-        {([1, 2, 3] as Priority[]).map((p) => (
-          <label key={p}><input type="radio" name="prio" checked={priority === p} onChange={() => setPriority(p)} />{t(`p${p}` as 'p1')}</label>
-        ))}
-      </div>
+      <fieldset className="grp"><legend>{t('prio')}</legend>
+        <div className="rg">
+          {([1, 2, 3] as Priority[]).map((p) => (
+            <label key={p}><input type="radio" name="prio" checked={priority === p} onChange={() => setPriority(p)} />{t(`p${p}` as 'p1')}</label>
+          ))}
+        </div>
+      </fieldset>
       {invalid && <p className="hint">{t('savehint')}</p>}
       <div className="dact">
         <button type="button" onClick={onCancel}>{t('cancel')}</button>

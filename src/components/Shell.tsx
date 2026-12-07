@@ -9,7 +9,7 @@ import { useApp } from './Providers';
 
 const NAV = [
   { href: '/', icon: 'list', k: 'navT' }, { href: '/statistik', icon: 'chart', k: 'navS' },
-  { href: '/pengaturan', icon: 'gear', k: 'navP' }, { href: '/panduan', icon: 'doc', k: 'navD' },
+  { href: '/uji', icon: 'flask', k: 'navU' }, { href: '/pengaturan', icon: 'gear', k: 'navP' }, { href: '/panduan', icon: 'doc', k: 'navD' },
 ] as const;
 const TYPING = /INPUT|TEXTAREA|SELECT/;
 
@@ -37,7 +37,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       if (e.key.toLowerCase() === 'n') { router.push('/'); setTimeout(() => window.dispatchEvent(new Event('tugasku:new')), 80); }
       else if (e.key === '/') { e.preventDefault(); router.push('/'); setTimeout(() => document.getElementById('q')?.focus(), 80); }
       else if (e.key === '?') setHelp(true);
-      else if (/^[1-4]$/.test(e.key)) router.push(NAV[Number(e.key) - 1].href);
+      else if (/^[1-5]$/.test(e.key)) router.push(NAV[Number(e.key) - 1].href);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -53,7 +53,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <a className="skip" href="#main">{t('skip')}</a>
       <div className="app">
         <aside className="side">
-          <div className="brand"><span className="logo"><Icon n="book" size={22} /></span>TugasKu</div>
+          <div className="brand"><span className="logo"><Icon n="book" size={22} /></span><span>TugasKu<small className="tag">{t('tagline')}</small></span></div>
           <nav aria-label="Menu utama">
             {NAV.map((n, i) => (
               <Link key={n.href} href={n.href} aria-current={n.href === cur.href ? 'page' : undefined}>
@@ -83,7 +83,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       </div>
       <Modal open={help} onClose={() => setHelp(false)} title={t('help')} icon="help">
         <p>{t('helpb')}</p>
-        <p>{t('shorts')}: <kbd>N</kbd> {t('add')} · <kbd>/</kbd> {t('search')} · <kbd>Ctrl+Z</kbd> {t('undo')} · <kbd>1</kbd>–<kbd>4</kbd> menu · <kbd>?</kbd> {t('help')}</p>
+        <p>{t('shorts')}: <kbd>N</kbd> {t('add')} · <kbd>/</kbd> {t('search')} · <kbd>Ctrl+Z</kbd> {t('undo')} · <kbd>1</kbd>–<kbd>5</kbd> menu · <kbd>?</kbd> {t('help')}</p>
         <div className="dact"><button className="pri" onClick={() => setHelp(false)}>{t('close')}</button></div>
       </Modal>
     </>
